@@ -1,0 +1,35 @@
+app:
+  jwt:
+#    环境变量配置的唯一标识常量，参与加密JWT
+    secret-base64: ${jwt_secret}
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/springtemplate?characterEncoding=UTF-8&serverTimezone=UTC
+#    配置环境变量DB_USERNAME 和 DB_PASSWORD
+#    需要注意，通过maven打包时会存在环境变量找不到的情况
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+#    spring自带的限制文件大小操作
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+#  redis配置，需要配合docket
+  data:
+   redis:
+     host: localhost
+     port: 6379
+     database: 0
+     connect-timeout: 3s
+     timeout: 3s
+#mybatis配置
+mybatis:
+#  根据实际增加的mapper.xml配置
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+server:
+  port: 8081
